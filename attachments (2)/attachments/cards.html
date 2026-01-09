@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DCakeShop - Full Menu</title>
+    <style>
+    
+        body {
+            background-color: white;
+            margin: 0;
+            padding-top: 80px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+    
+        .main-header {
+            background-color: #3e1f0e;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            box-sizing: border-box;
+        }
+
+        .main-header h1 {
+            margin: 0;
+            color: #f0d9b5;
+            font-size: 1.8rem;
+            font-family: 'Arial Black', sans-serif;
+        }
+
+        .navbar ul {
+            margin: 0; padding: 0;
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        .navbar li { margin-left: 30px; }
+
+        .navbar a {
+            text-decoration: none;
+            color: #f0d9b5;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .navbar a:hover { color: #ffffff; }
+
+        .nav-cta {
+            border: 1px solid #f0d9b5;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+
+        .nav-cta:hover {
+            background-color: #f0d9b5;
+            color: #3e1f0e !important;
+        }
+
+        
+        .nav-toggle { display: none; }
+        .nav-toggle-label { display: none; cursor: pointer; }
+
+        @media (max-width: 768px) {
+            .nav-toggle-label { display: block; }
+            .nav-toggle-label span,
+            .nav-toggle-label span::before,
+            .nav-toggle-label span::after {
+                display: block;
+                background: #f0d9b5;
+                height: 2px;
+                width: 25px;
+                position: relative;
+            }
+            .nav-toggle-label span::before { content: ''; position: absolute; bottom: 8px; }
+            .nav-toggle-label span::after { content: ''; position: absolute; top: 8px; }
+
+            .navbar {
+                position: absolute; top: 100%; left: 0;
+                background: #3e1f0e; width: 100%;
+                transform: scale(1, 0); transform-origin: top;
+                transition: transform 350ms ease-in-out;
+            }
+            .navbar ul { flex-direction: column; padding: 20px 0; }
+            .navbar li { margin: 15px 0; text-align: center; width: 100%; margin-left: 0; }
+            .nav-toggle:checked ~ .navbar { transform: scale(1, 1); }
+        }
+
+        
+        .hehe1 {
+            text-align: center;
+            color: #894e3f;
+            margin-top: 50px;
+            font-size: 2.2rem;
+        }
+
+        .p1 {
+            text-align: center;
+            color: #894e3f;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding: 20px 5%;
+        }
+
+        .card {
+            width: 250px;
+            background: #f0d9b5;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            text-align: center;
+            transition: 0.3s;
+            padding-bottom: 20px;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .card h3 {
+            font-size: 1.1rem;
+            margin: 15px 0 5px;
+            color: #3e1f0e;
+        }
+
+        .price {
+            color: #894e3f;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        
+        .btn-brown {
+            background-color: #3e1f0e;
+            color: #f0d9b5;
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.3s;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .btn-brown:hover {
+            background-color: #f0d9b5;
+            color: #3e1f0e;
+            box-shadow: 0 5px 15px rgba(62, 31, 14, 0.3);
+        }
+
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            background-color: #3e1f0e;
+            color: white;
+            padding: 50px 5%;
+            flex-wrap: wrap;
+            margin-top: 60px;
+        }
+
+        .footer-column {
+            width: 18%;
+            min-width: 200px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h2 { color: #f0d9b5; font-size: 1.2rem; margin-bottom: 20px; }
+        .footer-column ul { list-style: none; padding: 0; }
+        .footer-column li { margin-bottom: 10px; opacity: 0.8; font-size: 0.9rem; }
+    </style>
+</head>
+
+<body>
+
+    <header class="main-header">
+        <h1>DCakeShop</h1>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle">
+        <label for="nav-toggle" class="nav-toggle-label">
+            <span></span>
+        </label>
+        <nav class="navbar">
+            <ul>
+                <li><a href="about.html">About</a></li>
+                <li><a href="selling.html">Our Special</a></li>
+                <li><a href="cards.html" class="nav-cta">SHOP NOW</a></li>
+                <li><a href="form.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <h1 class="hehe1">Enchanted Cakes</h1>
+    <p class="p1">Cake is not just a dessert, it's a symbol of celebration, happiness, and indulgence.</p>
+    <div class="container">
+        <div class="card">
+            <img src="CHOCO CAKE.png">
+            <h3>Chocolate Delight</h3>
+            <p class="price">Rs: 1366</p>
+            <a href="addtocart.html" class="btn-brown">ADD</a>
+        </div>
+        <div class="card">
+            <img src="cake section.vanilla (1).jpg">
+            <h3>Classic Vanilla</h3>
+            <p class="price">Rs: 2500</p>
+            <a href="addtocart.html" class="btn-brown">ADD</a>
+        </div>
+        <div class="card">
+            <img src="cake section.strawberry (1).jpg">
+            <h3>Strawberry Dream</h3>
+            <p class="price">Rs: 1799</p>
+            <a href="addtocart.html" class="btn-brown">ADD</a>
+        </div>
+        <div class="card">
+            <img src="red2.jpg">
+            <h3>Red Velvet Cake</h3>
+            <p class="price">Rs: 3500</p>
+            <a href="addtocart.html" class="btn-brown">ADD</a>
+        </div>
+    </div>
+
+    <h1 class="hehe1">Frosted Dreams Donuts</h1>
+    <p class="p1">A doughnut or donut is a type of pastry made from leavened fried dough.</p>
+    <div class="container">
+        <div class="card">
+            <img src="dripping donut.jpg">
+            <h3>Chocolate Donut</h3>
+            <p class="price">Rs: 250</p>
+            <a href="addtocart.html" class="btn-brown">ADD</a>
+        </div>
+        <div class="card">
+            <img src="cinnamon donut.jpg">
+            <h3>Cinnamon Glazed</h3>
+            <p class="price">Rs: 299</p>
+            <a href="addtocart.html" class="btn-brown">ADD</a>
+        </div>
+        <div class="card">
+            <img src="vanilla sprinkle.jpg">
+            <h3>Vanilla Sprinkle</h3>
+            <p class="price">Rs: 300</p>
+            <a href="addtocart.html" class="btn-brown">ADD</a>
+        </div>
+        <div class="card">
+            <img src="caramel.jpg">
+            <h3>Caramel Donut</h3>
+            <p class="price">Rs: 250</p>
+            <a href="addtocart.html" class="btn-brown">ADD</a>
+        </div>
+    </div>
+
+    <h1 class="hehe1">The Cookies Jar</h1>
+    <p class="p1">A cookie is a sweet biscuit with high sugar and fat content.</p>
+    <div class="container">
+        <div class="card">
+            <img src="choc chip.jpg">
+            <h3>Chocolate Chip Cookies</h3>
+            <p class="price">Rs. 250</p>
+            <a href="addtocart.html" class="btn-brown">ADD</a>
+        </div>
+        <div class="card">
+            <img src="almond cookies.jpg">
+            <h3>Almond Cookies</h3>
+            <p class="price">Rs: 199</p>
+            <a href="addtocart.html" class="btn-brown">ADD</a>
+        </div>
+        <div class="card">
+            <img src="jamhearts cookies.jpg">
+            <h3>Jamheart Cookies</h3>
+            <p class="price">Rs: 360</p>
+            <a href="addtocart.html" class="btn-brown">ADD</a>
+        </div>
+        <div class="card">
+            <img src="butter cookies.jpg">
+            <h3>Butter Cookies</h3>
+            <p class="price">Rs: 250</p>
+            <a href="addtocart.html" class="btn-brown">ADD</a>
+        </div>
+    </div>
+
+    <h1 class="hehe1">Cupcakes Couture</h1>
+    <p class="p1">Cupcakes are small, tasty snack cakes favored for their portability.</p>
+    <div class="container">
+        <div class="card">
+            <img src="Irresistible Luxurious Blueberry Cheesecake Cupcakes (1).jpg">
+            <h3>Blueberry Cupcakes</h3>
+            <p class="price">Rs. 499</p>
+            <a href="addtocart.html" class="btn-brown">ADD</a>
+        </div>
+        <div class="card">
+            <img src="ai arts by Black (1).jpg">
+            <h3>Chocolate Drizzle</h3>
+            <p class="price">Rs. 200</p>
+            <a href="addtocart.html" class="btn-brown">ADD</a>
+        </div>
+        <div class="card">
+            <img src="Classic Red Velvet Cupcakes (1) (1).jpg">
+            <h3>Red Velvet Cupcakes</h3>
+            <p class="price">Rs. 399</p>
+            <a href="addtocart.html" class="btn-brown">ADD</a>
+        </div>
+        <div class="card">
+            <img src="caramel cupcake.jpg">
+            <h3>Vanilla Caramel</h3>
+            <p class="price">Rs. 299</p>
+            <a href="addtocart.html" class="btn-brown">ADD</a>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-column">
+            <h2>DCAKESHOP</h2>
+            <p>From DCAKESHOP turn your special moments into delicious memories 🍰</p>
+        </div>
+        <div class="footer-column">
+            <h2>Resources</h2>
+            <ul>
+                <li>Resources</li>
+                <li>Contact us</li>
+                <li>Email Support</li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h2>Menu</h2>
+            <ul>
+                <li>Cupcakes</li>
+                <li>Donuts</li>
+                <li>Cookies</li>
+                <li>Cakes</li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h2>Services</h2>
+            <ul>
+                <li>Order Tracking</li>
+                <li>Gift Cards</li>
+                <li>Custom Orders</li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h2>Contact Us</h2>
+            <ul>
+                <li>DHA Phase 6, Karachi, Pakistan</li>
+                <li>+92 300 1234567</li>
+                <li>info@dcakeshop.com</li>
+            </ul>
+        </div>
+    </footer>
+
+</body>
+</html>

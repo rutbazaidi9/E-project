@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DCakeShop</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #fff9f8;
+    }
+
+    /* Navbar */
+    header {
+      background-color: #3e1f0e;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 999;
+    }
+
+    header h1 {
+      margin: 0;
+      color: #f0d9b5;
+    }
+
+    nav a {
+      text-decoration: none;
+      margin-left: 20px;
+      color: #f0d9b5;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+    }
+
+    /* Hero / Slider */
+    .hero-slider {
+      padding-top: 100px;
+      position: relative;
+    }
+
+    .carousel-item img {
+      width: 100%;
+      max-height: 600px;
+      object-fit: cover;
+    }
+    ul li {
+      list-style: none;
+    }
+
+    .hero-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #fff;
+      text-align: center;
+      z-index: 10;
+      text-shadow: 2px 2px 6px #000;
+    }
+
+    .hero-text h2 {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    .hero-text p {
+      font-size: 20px;
+      margin-bottom: 30px;
+    }
+
+    .hero-text button {
+      background-color: #3e1f0e;
+      color: white;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 8px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .hero-text button:hover {
+      background-color: #9e7b68;
+    }
+
+    /* Animations */
+    @keyframes fadeInLeft {
+      0% {
+        opacity: 0;
+        transform: translateX(-70px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideUp {
+      0% {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Apply animations */
+    .carousel-item .hero-text h2,
+    .carousel-item .hero-text p,
+    .carousel-item .hero-text button {
+      opacity: 0;
+    }
+
+    .carousel-item.active .hero-text h2 {
+      animation: fadeInLeft 2s ease forwards;
+    }
+
+    .carousel-item.active .hero-text p {
+      animation: slideUp 1.9s ease forwards;
+    }
+
+    .carousel-item.active .hero-text button {
+      animation: fadeInLeft 1.9s ease forwards;
+    }
+
+    /* text */
+    @media (max-width: 768px) {
+      .hero-text h2 {
+        font-size: 32px;
+      }
+
+      .hero-text p {
+        font-size: 16px;
+      }
+
+      .hero-text button {
+        font-size: 16px;
+        padding: 10px 20px;
+      }
+    }
+
+
+    .about-section {
+      padding: 80px 60px;
+      background: #fff;
+    }
+
+    .about-container {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .about-text {
+      width: 50%;
+    }
+
+    .about-text h2 {
+      font-size: 56px;
+      margin-bottom: 20px;
+      color: #3e1f0e;
+      font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    }
+
+    .about-text p {
+      font-size: 20px;
+      line-height: 1.9;
+      margin-bottom: 15px;
+      color: #3e1f0e;
+    }
+
+    .about-text button {
+      background-color: #3e1f0e;
+      color:white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .about-img {
+      width: 70%;
+    }
+
+    .about-img img {
+      width: 100%;
+      max-width: 850px;
+      border-radius: 19px;
+    }
+
+    .about-img img {
+      transition: transform 0.4s ease;
+    }
+
+    .about-img img:hover {
+      transform: scale(1.05);
+    }
+
+    /* PRODUCT SECTION */
+
+    .cakes-section {
+      padding: 80px 40px;
+      background: #fff9f8;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 36px;
+      color: #3e1f0e;
+      margin-bottom: 50px;
+    }
+
+    .cake-card {
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      transition: transform 0.4s ease;
+    }
+
+    .cake-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .cake-card img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .cake-card h4 {
+      color: #3e1f0e;
+      margin-bottom: 10px;
+    }
+
+    .cake-card p {
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+
+    .cake-card button {
+      background-color: #3e1f0e;
+      color: #fff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    /* FONT FAMILY */
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family:'Arial Black', 'Arial Narrow', Arial, sans-serif;
+      font-weight: 700;
+    }
+
+    body,
+    p {
+      font-family:'Verdana', Geneva, sans-serif;
+      font-weight: 400;
+    }
+    
+           
+    h2{
+            font-size: 1.9rem;
+            color:#f0d9b5;
+            text-align: center;
+        }
+        p{
+            font-size: 1.2rem;
+            text-align: center;
+            color: #f0d9b5;
+        }
+ .card-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  max-width: 1100px;
+  margin: 50px auto;
+}
+
+.card {
+  background: #f0d9b5;
+  padding: 30px 20px;
+  text-align: center;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+.cake-card img{
+  height: 500px;      
+  object-fit: cover; 
+  width: 100%;
+}
+
+
+.card img {
+  width: 60px;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+.footer {
+      display: flex;
+      justify-content: space-between;
+      background-color: #3e1f0e;
+      color: white;
+      padding: 30px;
+      flex-wrap: wrap;
+    }
+    
+
+    .footer-column {
+      width: 18%;
+    }
+
+    h2{
+            font-size: 1.9rem;
+            color:#f0d9b5;
+            text-align: center;
+        }
+        p{
+            font-size: 1.2rem;
+            text-align: center;
+            color: #3e1f0e;
+        }
+ .card-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  max-width: 1100px;
+  margin: 50px auto;
+}
+
+.card {
+  background: #f0d9b5;
+  padding: 30px 20px;
+  text-align: center;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card img {
+  width: 60px;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+.hero-text p{
+  color: #f0d9b5;
+}
+.btn-brown {
+  background-color: #3e1f0e;
+  color: #fff;
+  border: none;
+}
+
+.btn-brown:hover {
+  background-color: #9e7b68;
+  color: #fff;
+}
+.welcome{
+  color: #3e1f0e;
+}
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  nav {
+    margin-top: 10px;
+  }
+
+  nav a {
+    display: inline-block;
+    margin: 8px 10px;
+  }
+}
+@media (max-width: 768px) {
+  .carousel-item img {
+    height: 350px;
+  }
+
+  .hero-text h2 {
+    font-size: 26px;
+  }
+
+  .hero-text p {
+    font-size: 14px;
+  }
+
+  .hero-text button {
+    font-size: 14px;
+    padding: 10px 18px;
+  }
+}
+@media (max-width: 992px) {
+  .about-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-text,
+  .about-img {
+    width: 100%;
+  }
+
+  .about-text h2 {
+    font-size: 36px;
+  }
+
+  .about-text p {
+    font-size: 16px;
+  }
+}
+@media (max-width: 768px) {
+  .cake-card {
+    margin-bottom: 20px;
+  }
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+@media (max-width: 992px) {
+  .footer-column {
+    width: 45%;
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .footer {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-column {
+    width: 100%;
+  }
+}
+.footer-column p{
+color: #fff;
+}
+.footer-column h2 ul li{
+text-decoration: none;
+  
+}
+
+.welcome {
+  text-align: center;
+  font-size: 2.5rem;
+}
+
+p {
+  text-align: center;
+  font-size: 1rem;
+  margin-bottom: 2rem;
+}
+
+
+.card-container {
+  display: flex;
+  flex-wrap: wrap;              
+  justify-content: center;
+  gap: 40px;
+  padding: 10px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 15px;
+  width: 220px;                  
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+
+.card img {
+  width: 100%;
+  height: auto;
+  max-width: 150px;
+}
+
+
+.card h3 {
+  margin-top: 10px;
+  font-size: 1.2rem;
+}
+
+
+@media (max-width: 768px) {
+  .welcome {
+    font-size: 2rem;
+  }
+
+  .card {
+    width: 180px;
+  }
+}
+
+
+@media (max-width: 480px) {
+  .welcome {
+    font-size: 1.7rem;
+  }
+
+  p {
+    font-size: 0.9rem;
+    padding: 0 10px;
+  }
+
+  .card-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .card {
+    width: 90%;
+    max-width: 300px;
+  }
+}
+header h1 a {
+  text-decoration: none;
+  color: white;
+}
+
+
+
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1><a href="index (6).html">DCakeShop</a></h1>
+    
+    <nav>
+
+      <a href="about.html">About</a>
+      <a href="selling.html">Our Special</a>
+      <a href="cards.html">SHOP NOW</a>
+      <a href="form.html">Contact</a>
+    </nav>
+  </header>
+ 
+  <div class="hero-slider">
+    <div id="cakeCarousel" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner">
+
+        <div class="carousel-item active">
+          <img src="slider image cake.jpg" class="d-block w-100" alt="Cake 1">
+          <div class="hero-text">
+            <h2>  Taste the Sweetest Dreams!</h2>
+            <p>Delicious cakes, fresh bakes, and unforgettable moments – made just for you.</p>
+            <a href="cards.html" class="btn btn-brown">Order Now</a>
+
+
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="carousel-item">
+          <img src="slider image cookies.jpg" class="d-block w-100" alt="Cake 2">
+          <div class="hero-text">
+            <h2>Freshly Baked Every Day</h2>
+            <p>Enjoy the finest cakes,cookies and pastries delivered fresh to you.</p>
+            <a href="selling.html" class="btn btn-brown">Best Selling</a>
+
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="carousel-item">
+          <img src="slider image donuts.jpg" class="d-block w-100" alt="Cake 3">
+          <div class="hero-text">
+            <h2>Unforgettable Moments</h2>
+            <p>Make every celebration special with our delicious treats.</p>
+            <a href="form.html" class="btn btn-brown">contact us</a>
+
+
+          </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="carousel-item">
+          <img src="slider image cupcake.jpg" class="d-block w-100" alt="Cake 3">
+          <div class="hero-text">
+            <h2>Where Sweet Dreams Come True</h2>
+            <p>DCakeShop brings you
+              cakes that turn moments into memories.</p>
+            <a href="selling.html" class="btn btn-brown">Discover More</a>
+
+          </div>
+        </div>
+      </div>
+
+
+      <button class="carousel-control-prev" type="button" data-bs-target="#cakeCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#cakeCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+  </div>
+  <!-- ABOUT SECTION -->
+  <section class="about-section">
+    <div class="about-container">
+      <div class="about-text">
+        <h2>DCakeShop</h2>
+        <p>
+          At DCakeShop, we believe every celebration deserves
+          something sweet. Our cakes are baked with love, premium ingredients,
+          and a passion for perfection.
+        </p>
+        <p>
+          From birthdays to weddings, we turn your special moments into
+          unforgettable memories.
+        </p>
+        <a href="about.html" class="btn btn-brown">learn More</a>
+
+
+      </div>
+
+      <div class="about-img">
+        <img src="bannerimg.jpg" alt="About Cake">
+      </div>
+    </div>
+  </section>
+  <!-- CAKE CARDS SECTION -->
+  <section class="cakes-section">
+    <h2 class="section-title">Our Special Flavours</h2>
+
+    <div class="container">
+      <div class="row g-4">
+
+        <div class="col-md-4">
+          <div class="cake-card">
+            <img src="CHOCO CAKE.png" alt="Chocolate Cake">
+
+            <h4>Chocolate Delight</h4>
+            <p>Rich,moist chocolate cake with premium cocoa.</p>
+            <a href="cards.html" class="btn btn-brown">Order Now</a>
+
+
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="cake-card">
+            <img src="cake section.strawberry (1).jpg" alt="Strawberry Cake">
+            <h4>Strawberry Dream</h4>
+            <p>Soft sponge layered with fresh strawberry cream.</p>
+            <a href="cards.html" class="btn btn-brown">Order Now</a>
+
+
+          </div>
+        </div>
+              
+
+
+        <div class="col-md-4">
+          <div class="cake-card">
+            <img src="cake section.vanilla (1).jpg" alt="Vanilla Cake">
+            <h4>Classic Vanilla</h4>
+            <p>Light,fluffy vanilla cake perfect for every occasion.</p>
+    <a href="cards.html" class="btn btn-brown">Order Now</a>
+
+
+          </div>
+        </div>
+        
+          <h2 class="welcome">Indulgence Redefined</h2>
+          <p>A delightful heaven for sweet cravings,<br> offering edible art from celebration centerpieces to daily treats.</p>
+          <div class="card-container">
+        <div class="card">
+          <img src="cake.png" alt="Cake">
+          <h3>Cake</h3>
+        </div>
+      
+        <div class="card">
+          <img src="donut.png" alt="donut">
+          <h3>donut</h3>
+        </div>
+      
+        <div class="card">
+          <img src="cookie.png" alt="Cookie">
+          <h3>Cookie</h3>
+        </div>
+      
+        <div class="card">
+          <img src="cupcake.png" alt="cupcake">
+          <h3>cupcake</h3>
+        </div>
+      </div>
+      <footer class="footer">
+        <div class="footer-column">
+          <h2>DCAKESHOP</h2>
+          <p>From DCAKESHOP turn your special moments into delicious memories 🍰</p>
+        </div>
+    
+        <div class="footer-column">
+          <h2>Resources</h2>
+          <ul>
+            <li>Resources</li>
+            <li>Contact us</li>
+            <li>Email Support</li>
+          </ul>
+        </div>
+    
+        <div class="footer-column">
+          <h2>Menu</h2>
+          <ul>
+            <li>Cupcakes</li>
+            <li>Donuts</li>
+            <li>Cookies</li>
+            <li>Cakes</li>
+          </ul>
+        </div>
+    
+        <div class="footer-column">
+          <h2>Services</h2>
+          <ul>
+            <li>Order Tracking</li>
+            <li>Gift Cards</li>
+            <li>Custom Orders</li>
+            <li>Delivery Information</li>
+          </ul>
+        </div>
+    
+        <div class="footer-column">
+          <h2>Contact Us</h2>
+          <ul>
+            <li>DHA Phase 6, Karachi, Pakistan</li>
+            <li>+92 300 1234567</li>
+            <li>info@dcakeshop.com</li>
+          </ul>
+        </div>
+      </footer>
+    
+</body>
+
+</html>

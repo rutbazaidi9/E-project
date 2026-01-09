@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Add To Cart</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #fff;
+      }
+
+      .box {
+        width: 80%;
+        margin: 40px auto;
+        background: #f3eac2;
+        padding: 25px;
+        border-radius: 6px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        border: 3px solid #3e1f0e;
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+      }
+
+      th,
+      td {
+        padding: 10px;
+        border-bottom: 1px solid #ccc;
+        text-align: center;
+      }
+
+      input[type="number"] {
+        width: 60px;
+        padding: 5px;
+      }
+
+      .total {
+        text-align: right;
+        font-size: 18px;
+        font-weight: bold;
+      }
+
+      button {
+        width: 100%;
+        padding: 10px;
+        background-color: #3e1f0e;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 16px;
+      }
+
+      button:hover {
+        background-color: #5a2d16;
+      }
+      .footer {
+        display: flex;
+        justify-content: space-between;
+        background-color: #3e1f0e;
+        color: white;
+        padding: 30px;
+        flex-wrap: wrap;
+      }
+
+      .footer-column {
+        width: 18%;
+      }
+      ul li {
+        list-style: none;
+      }
+
+      @media (max-width: 768px) {
+        .footer-column {
+          width: 100%;
+          margin-bottom: 20px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="box">
+      <h2>Add To Cart</h2>
+
+      <table>
+        <tr>
+          <th>Item</th>
+          <th>Price (Rs)</th>
+          <th>Qty</th>
+          <th>Subtotal</th>
+        </tr>
+
+        <tr>
+          <td>choclate delight</td>
+          <td class="price">1366</td>
+          <td><input type="number" min="0" value="0" oninput="calc()" /></td>
+          <td class="subtotal">0</td>
+        </tr>
+
+        <tr>
+          <td>cinnamon glazed</td>
+          <td class="price">299</td>
+          <td><input type="number" min="0" value="0" oninput="calc()" /></td>
+          <td class="subtotal">0</td>
+        </tr>
+
+        <tr>
+          <td>jamhearts cookies</td>
+          <td class="price">260</td>
+          <td><input type="number" min="0" value="0" oninput="calc()" /></td>
+          <td class="subtotal">0</td>
+        </tr>
+      </table>
+
+      <div class="total">Total: Rs <span id="grandTotal">0</span></div>
+
+      <br />
+      <button onclick="submitCart()">Submit</button>
+    </div>
+    <footer class="footer">
+      <div class="footer-column">
+        <h2>DCAKESHOP</h2>
+        <p>
+          From DCAKESHOP turn your special moments into delicious memories 🍰
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <h2>Resources</h2>
+        <ul>
+          <li>Resources</li>
+          <li>Contact us</li>
+          <li>Email Support</li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h2>Menu</h2>
+        <ul>
+          <li>Cupcakes</li>
+          <li>Donuts</li>
+          <li>Cookies</li>
+          <li>Cakes</li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h2>Services</h2>
+        <ul>
+          <li>Order Tracking</li>
+          <li>Gift Cards</li>
+          <li>Custom Orders</li>
+          <li>Delivery Information</li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h2>Contact Us</h2>
+        <ul>
+          <li>DHA Phase 6, Karachi, Pakistan</li>
+          <li>+92 300 1234567</li>
+          <li>info@dcakeshop.com</li>
+        </ul>
+      </div>
+    </footer>
+
+    <script>
+      function calc() {
+        let rows = document.querySelectorAll("table tr");
+        let total = 0;
+
+        for (let i = 1; i < rows.length; i++) {
+          let price = Number(rows[i].querySelector(".price").innerText);
+          let qty = Number(rows[i].querySelector("input").value);
+          let subtotal = rows[i].querySelector(".subtotal");
+
+          let sub = price * qty;
+          subtotal.innerText = sub;
+          total += sub;
+        }
+
+        document.getElementById("grandTotal").innerText = total;
+      }
+
+      function submitCart() {
+        alert("Order placed successfully!");
+      }
+    </script>
+  </body>
+</html>

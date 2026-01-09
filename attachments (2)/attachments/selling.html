@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>D-Cake Shop</title>
+       <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DCakeShop</title>
+    <style>
+        /* Base Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: white;
+            min-height: 100vh; 
+            display: flex;
+            flex-direction: column; /* Content ko vertical karne ke liye */
+            overflow-x: hidden; 
+        }
+
+        /* Navbar Styles */
+        header {
+            background-color: #3e1f0e;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-sizing: border-box;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #f0d9b5;
+            font-size: 24px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            margin-left: 25px;
+            color: #f0d9b5;
+            font-weight: 600;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: #ffffff; }
+
+        .shop-now {
+            border: 1px solid #f0d9b5;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+
+        /* Main Content Container */
+        .container {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap; 
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            max-width: 1100px;
+            padding: 120px 20px 60px 20px; /* Top padding navbar se bachne ke liye */
+            width: 100%;
+            margin: 0 auto; /* Center alignment */
+            flex: 1; /* Ye footer ko neechay push karega */
+        }
+
+        .image-section {
+            flex: 1;
+            min-width: 300px; 
+            max-width: 450px;
+            display: flex;
+            justify-content: center;
+        }
+
+        img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .text-section {
+            flex: 1.2;
+            min-width: 300px;
+            max-width: 600px;
+        }
+
+        h1 {
+            font-size: 50px;
+            font-weight: bold;
+            color: #894e3f;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #894e3f;
+        }
+
+        /* Footer Styles */
+        footer {
+            display: flex;
+            justify-content: space-between;
+            background-color: #3e1f0e;
+            color: white;
+            padding: 40px 5%;
+            flex-wrap: wrap;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .footer-column {
+            width: 18%;
+            min-width: 200px; /* Responsive columns */
+            margin-bottom: 20px;
+        }
+
+        .footer-column h2 {
+            color: #f0d9b5;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        /* Responsive Settings */
+        #check { display: none; }
+        .menu-icon { display: none; cursor: pointer; color: #f0d9b5; font-size: 25px; }
+
+        @media (max-width: 850px) {
+            .menu-icon { display: block; }
+            .nav-links {
+                position: fixed;
+                width: 100%;
+                height: 0; 
+                background: #3e1f0e;
+                top: 60px;
+                left: 0;
+                flex-direction: column;
+                transition: all 0.5s ease;
+                overflow: hidden;
+            }
+            #check:checked ~ .nav-links { height: 300px; }
+            .nav-links a { padding: 15px; display: block; text-align: center; margin: 0; }
+            
+            .container { flex-direction: column; text-align: center; padding-top: 100px; }
+            h1 { font-size: 32px; }
+            footer { flex-direction: column; text-align: center; }
+            .footer-column { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>DCakeShop</h1>
+        <input type="checkbox" id="check">
+        <label for="check" class="menu-icon"><span>&#9776;</span></label>
+        <ul class="nav-links">
+            <li><a href="about.html">About</a></li>
+            <li><a href="selling.html">Our Special</a></li>
+            <li><a href="cards.html" class="shop-now">SHOP NOW</a></li>
+            <li><a href="form.html">Contact</a></li>
+        </ul>
+    </header>  
+
+    <div class="container">
+        <div class="image-section">
+            <img src="Photoroom.png" alt="Delicious Cake">
+        </div>
+
+        <div class="text-section">
+            <h1 id="typing-heading">Best Selling!</h1>
+            <p>
+                "Take a closer look at our signature chocolate lava cake, a customer favorite at DCake Shop! Rich and indulgent, it’s the perfect treat to satisfy your sweet tooth. Topped with cocoa powder and served with fresh berries, it’s a slice of heaven that pairs beautifully with a warm cup of coffee or tea."
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-column">
+            <h2>DCAKESHOP</h2>
+            <p style="color: white; font-size: 14px;">From DCAKESHOP turn your special moments into delicious memories 🍰</p>
+        </div>
+        <div class="footer-column">
+            <h2>Resources</h2>
+            <ul>
+                <li>Resources</li>
+                <li>Contact us</li>
+                <li>Email Support</li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h2>Menu</h2>
+            <ul>
+                <li>Cupcakes</li>
+                <li>Donuts</li>
+                <li>Cookies</li>
+                <li>Cakes</li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h2>Services</h2>
+            <ul>
+                <li>Order Tracking</li>
+                <li>Gift Cards</li>
+                <li>Custom Orders</li>
+                <li>Delivery Information</li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h2>Contact Us</h2>
+            <ul>
+                <li>DHA Phase 6, Karachi, Pakistan</li>
+                <li>+92 300 1234567</li>
+                <li>info@dcakeshop.com</li>
+            </ul>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const imageSection = document.querySelector(".image-section");
+            const textSection = document.querySelector(".text-section");
+            const heading = document.getElementById("typing-heading");
+            const headingText = "Best Selling!";
+            
+            imageSection.style.opacity = "0";
+            imageSection.style.transform = "translateX(-50px)";
+            imageSection.style.transition = "all 1s ease-out";
+
+            textSection.style.opacity = "0";
+            textSection.style.transform = "translateX(50px)";
+            textSection.style.transition = "all 1.2s ease-out";
+
+            setTimeout(() => {
+                imageSection.style.opacity = "1";
+                imageSection.style.transform = "translateX(0)";
+                textSection.style.opacity = "1";
+                textSection.style.transform = "translateX(0)";
+            }, 300);
+
+            heading.innerText = "";
+            let i = 0;
+            function typeHeading() {
+                if (i < headingText.length) {
+                    heading.innerText += headingText.charAt(i);
+                    i++;
+                    setTimeout(typeHeading, 80);
+                }
+            }
+            setTimeout(typeHeading, 500);
+        });
+    </script>
+</body>
+</html>

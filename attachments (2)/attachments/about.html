@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - DCakeShop</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* --- Header & Navbar --- */
+        .main-header {
+            background-color: #3e1f0e;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            box-sizing: border-box;
+        }
+
+        .main-header h1 {
+            margin: 0;
+            color: #f0d9b5;
+            font-size: clamp(1.2rem, 4vw, 1.8rem); /* Fluid typography */
+            font-family: 'Arial Black', sans-serif;
+        }
+
+        .navbar ul {
+            margin: 0; padding: 0;
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        .navbar li { margin-left: clamp(10px, 3vw, 30px); }
+
+        .navbar a {
+            text-decoration: none;
+            color: #f0d9b5;
+            font-weight: 600;
+            transition: 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .navbar a:hover { color: #fff; }
+
+        .nav-cta {
+            border: 1px solid #f0d9b5;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+
+        /* --- Main Content Container --- */
+        .container {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap; 
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            max-width: 1200px;
+            padding: 120px 5% 60px 5%;
+            width: 100%;
+            margin: 0 auto;
+            flex: 1;
+            box-sizing: border-box;
+        }
+
+        .image-section {
+            flex: 1;
+            min-width: 280px; 
+            max-width: 480px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .image-section img {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .text-section {
+            flex: 1.2;
+            min-width: 280px;
+            max-width: 600px;
+        }
+
+        .text-section h1 {
+            font-size: clamp(2rem, 6vw, 3rem); /* Screen ke hisab se bara/chota hoga */
+            font-weight: bold;
+            color: #894e3f;
+            font-family: 'Playfair Display', serif;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .text-section p {
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+            line-height: 1.8;
+            color: #5a3d36;
+            margin: 0;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #3e1f0e;
+            color: white;
+            padding: 50px 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .footer-column h2 { color: #f0d9b5; font-size: 1.1rem; margin-bottom: 15px; }
+        .footer-column ul { list-style: none; padding: 0; margin: 0; }
+        .footer-column li { margin-bottom: 8px; font-size: 14px; opacity: 0.8; }
+
+        /* --- Mobile Responsiveness --- */
+        .nav-toggle { display: none; }
+        .nav-toggle-label { display: none; cursor: pointer; }
+
+        @media (max-width: 850px) {
+            .nav-toggle-label { 
+                display: block; 
+                color: #f0d9b5; 
+                font-size: 28px; 
+                user-select: none;
+            }
+            
+            .navbar {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #3e1f0e;
+                height: 0;
+                overflow: hidden;
+                transition: height 0.4s ease-in-out;
+            }
+
+            .nav-toggle:checked ~ .navbar {
+                height: 280px; /* Adjust based on menu items */
+            }
+
+            .navbar ul {
+                flex-direction: column;
+                padding: 20px 0;
+            }
+
+            .navbar li {
+                margin: 15px 0;
+                width: 100%;
+                text-align: center;
+                margin-left: 0;
+            }
+
+            .container {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 100px; /* Mobile par gap kam */
+            }
+
+            .text-section h1, .text-section p {
+                text-align: center;
+            }
+
+            .image-section {
+                max-width: 100%;
+                order: -1; /* Image text se upar aaye mobile par */
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 90px 15px 40px 15px; }
+            footer { text-align: center; padding: 40px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <h1>DCakeShop</h1>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle">
+        <label for="nav-toggle" class="nav-toggle-label">☰</label>
+        <nav class="navbar">
+            <ul>
+                <li><a href="about.html">About</a></li>
+                <li><a href="selling.html">Our Special</a></li>
+                <li><a href="cards.html" class="nav-cta">SHOP NOW</a></li>
+                <li><a href="form.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="image-section">
+            <img src="aboutimg.png" alt="About DCake Shop" />
+        </div>
+        <div class="text-section">
+            <h1 id="typing-heading">About DCake Shop!</h1>
+            <p>
+                Dcake Shop was established on <strong>17 June 2023</strong> with a commitment to delivering high-quality baked goods made with care and precision. We specialize in freshly prepared cakes crafted using premium ingredients and refined techniques.
+                <br><br>
+                Our goal is to provide customers with exceptional taste, elegant designs, and reliable service for every occasion. At Dcake Shop, quality and customer satisfaction remain our top priorities.
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-column">
+            <h2>DCAKESHOP</h2>
+            <p style="color: white; font-size: 14px; opacity: 0.9;">Delicious memories since 2023 🍰</p>
+        </div>
+        <div class="footer-column">
+            <h2>Resources</h2>
+            <ul>
+                <li>Contact us</li>
+                <li>Email Support</li>
+                <li>Privacy Policy</li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h2>Menu</h2>
+            <ul>
+                <li>Cupcakes</li>
+                <li>Donuts</li>
+                <li>Custom Cakes</li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h2>Contact Us</h2>
+            <ul>
+                <li>Karachi, Pakistan</li>
+                <li>+92 300 1234567</li>
+                <li>info@dcakeshop.com</li>
+            </ul>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const heading = document.getElementById("typing-heading");
+            const headingText = "About DCake Shop!";
+            heading.innerText = "";
+            let i = 0;
+            function typeHeading() {
+                if (i < headingText.length) {
+                    heading.innerText += headingText.charAt(i);
+                    i++;
+                    setTimeout(typeHeading, 70);
+                }
+            }
+            setTimeout(typeHeading, 500);
+        });
+    </script>
+</body>
+</html>

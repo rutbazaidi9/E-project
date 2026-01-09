@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DCAKESHOP</title>
+
+  <style>
+  
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fff;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh; 
+    }
+
+    .main-content {
+      flex: 1;
+    }
+
+    .form-container {
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      background-color: #eee3b5;
+    }
+
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .form-container label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    .form-container input,
+    .form-container select,
+    .form-container textarea {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+
+    .form-container button {
+      width: 100%;
+      padding: 10px;
+      background-color: #3e1f0e;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .form-container button:hover {
+      background-color: #5a2d16;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      background-color: #3e1f0e;
+      color: white;
+      padding: 30px;
+      flex-wrap: wrap;
+      margin-top: auto; /* Footer ko mazeed neeche dhakelne ke liye */
+    }
+
+    .footer-column {
+      width: 18%;
+    }
+
+    ul {
+      padding: 0; /* Bullet spacing theek karne ke liye */
+    }
+
+    ul li {
+      list-style: none;
+      margin-bottom: 5px;
+    }
+
+    @media (max-width: 768px) {
+      .footer-column {
+        width: 100%;
+        margin-bottom: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="main-content">
+    <div class="form-container">
+      <h2>Contact Us</h2>
+      <form onsubmit="return validateForm()">
+        <label>Customer Name:</label>
+        <input type="text" id="name" placeholder="Enter your name">
+        <small id="nameError" style="color:red;"></small>
+
+        <label>Phone Number:</label>
+        <input type="tel" id="number" placeholder="03XXXXXXXXX">
+        <small id="numberError" style="color:red;"></small>
+
+        <label>Suggestion:</label>
+        <textarea placeholder="Enter your suggestion" required></textarea>
+
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-column">
+      <h2>DCAKESHOP</h2>
+      <p>From DCAKESHOP turn your special moments into delicious memories 🍰</p>
+    </div>
+
+    <div class="footer-column">
+      <h2>Resources</h2>
+      <ul>
+        <li>Resources</li>
+        <li>Contact us</li>
+        <li>Email Support</li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h2>Menu</h2>
+      <ul>
+        <li>Cupcakes</li>
+        <li>Donuts</li>
+        <li>Cookies</li>
+        <li>Cakes</li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h2>Services</h2>
+      <ul>
+        <li>Order Tracking</li>
+        <li>Gift Cards</li>
+        <li>Custom Orders</li>
+        <li>Delivery Information</li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h2>Contact Us</h2>
+      <ul>
+        <li>DHA Phase 6, Karachi, Pakistan</li>
+        <li>+92 300 1234567</li>
+        <li>info@dcakeshop.com</li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    function validateForm() {
+      let name = document.getElementById("name").value.trim();
+      let number = document.getElementById("number").value.trim();
+      let nameError = document.getElementById("nameError");
+      let numberError = document.getElementById("numberError");
+
+      nameError.textContent = "";
+      numberError.textContent = "";
+
+      let namePattern = /^[A-Za-z\s]+$/;
+      if (name === "") {
+        nameError.textContent = "Name is required";
+        return false;
+      }
+      if (!namePattern.test(name)) {
+        nameError.textContent = "Only alphabets are allowed";
+        return false;
+      }
+      let numberPattern = /^[0-9]+$/;
+      if (number === "") {
+        numberError.textContent = "Phone number is required";
+        return false;
+      }
+      if (!numberPattern.test(number)) {
+        numberError.textContent = "Only numbers are allowed";
+        return false;
+      }
+      if (number.length < 10 || number.length > 11) {
+        numberError.textContent = "Enter valid phone number";
+        return false;
+      }
+      alert("Form submitted successfully!");
+      return true;
+    }
+  </script>
+
+</body>
+</html>
